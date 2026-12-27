@@ -1,0 +1,373 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,left=27mm,right=27mm,top=28mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,microtype,xcolor}
+\definecolor{ink}{HTML}{174D62}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Slater's conjecture on pairings and reflecting queens},
+  pdfauthor={Alexander J. D. Russell}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\sect}[1]{\section{#1}}
+\newcommand{\lb}[1]{\textbf{#1.}\enspace}
+\newcommand{\rowdata}[6]{#1&#2&#3&#4&#5&#6\\}
+\newcommand{\smallrow}[4]{#1&\makebox[.86\linewidth]{#2\hfill#4}&#3\\}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\title[Slater's conjecture on pairings and reflecting queens]{Slater's conjecture on pairings and reflecting queens}
+\author{Alexander J. D. Russell}
+\thanks{ORCID \href{https://orcid.org/0009-0005-1759-4460}{0009-0005-1759-4460}}
+\date{26 December 2026}
+\subjclass[2020]{05A05, 05B30, 11B25}
+\keywords{Reflecting queens, distinct sums and differences, arithmetic progressions}
+\begin{document}
+\begin{abstract}
+Slater asked in 1963 when the first $n$ positive integers can be paired
+with the next $n$ so that all $2n$ sums and positive differences are
+distinct. We prove that the only exceptions are $2,3,6$. This also
+settles Klarner's reflecting queens problem. For every $n\ge60$ we
+interleave twelve arithmetic progressions of pairs and add at most
+$35$ single pairs. After separating labels by residue modulo three,
+the gaps between consecutive progressions are positive affine functions
+with nonnegative slopes. Two small instances of each construction
+therefore certify all its orders.
+\end{abstract}
+\maketitle
+
+\sect{The two halves}
+Write $[n]=\{1,\ldots,n\}$. We prove the conjecture of Slater
+\cite{Slater}, in the formulation of Dai and Kelly \cite[\S1.1]{DK}.
+\begin{theorem}\label{thm:main}
+Let $n$ be a positive integer. There is a bijection
+$a:[n]\to\{n+1,\ldots,2n\}$ for which the $2n$ integers
+\[
+             a(i)-i,\quad a(i)+i \qquad (1\le i\le n)
+\]
+are pairwise distinct if and only if $n\notin\{2,3,6\}$.
+\end{theorem}
+
+In an earlier problem of Shen and Shen \cite{Shen}, solved by Huff
+\cite{Huff}, the pairs could be arbitrary. For example, $(2,3),(1,5),(4,6)$
+have six distinct labels but only one pair crosses the cut at $3$.
+Here every pair must cross the cut.
+
+Put $y_i=a(i)-n$. Place a queen in column $y_i$ of row $i$, numbering
+rows from the top of the board. The ordinary diagonal conditions
+forbid repetitions within $y_i-i$ and within $y_i+i$. An attack via
+a mirror along row zero occurs precisely when $y_i+i=y_j-j$.
+The ray going up and right from $(i,y_i)$ hits row zero at $y_i+i$.
+Reflection sends it down and right, reaching $(j,y_j)$ exactly when
+$y_j-j$ is that intercept. Reversing the ray covers the other direction.
+This gives Klarner's equivalence \cite{Klarner}.
+\begin{center}
+\includegraphics[width=.94\linewidth]{mirror.pdf}
+
+\small In A, rows $1$ and $3$ meet at mirror position $2$. Their common
+label is $5+2=7$.
+\end{center}
+Klarner and Sebastian \cite{Klarner,Sebastian} found small examples
+through order $27$. Dai and Kelly \cite[Theorem 1.2]{DK} proved
+existence for all sufficiently large orders. We give a construction
+with an explicit starting point and verify each smaller order.
+
+\newpage
+\sect{Twelve growing runs}\label{sec:runs}
+For $n\ge60$ there is a unique expression
+\[
+ n=m+36k,\qquad 60\le m\le95,\quad k\ge0.
+\]
+Use the line for $m$ in Table~A. Set
+\[
+ f=\lfloor m/12\rfloor-2,\qquad q=m-12f,\qquad p=f+3k.
+\]
+Then $n=12p+q$, with $3\le f\le5$ and $24\le q\le35$.
+We give each of twelve runs $p$ rows and $p$ columns. A run using
+alternate rows uses consecutive columns, and conversely.
+Its two diagonal labels then have absolute steps $1$ and $3$.
+Increasing $p$ by three keeps the sparse progression in its residue class.
+
+\medskip
+\lb{The two lists}
+Begin on each axis with $q$ individual positions, called singles.
+Insert nine blocks, grouping the run numbers as follows.
+\[
+\begin{array}{r@{\quad}*{9}{c}}
+\text{rows}    &(1,2)&(3)&(4)&(5)&(6)&(7)&(8)&(9,10)&(11,12)\\
+\text{columns} &(1)&(9)&(4,5)&(11)&(10)&(12)&(3,6)&(2)&(7,8)
+\end{array}
+\]
+The names in double row blocks are $1,2,9,10,11,12$. Those in double
+column blocks are their complement. Thus every name alternates on
+exactly one axis. A block of $w$ names occupies $wp$ positions. The nine cuts in
+Table~A give the number of singles before each block. Equal cuts retain
+the displayed order. In a double block alternate the names, using the
+next bit from left to right. A zero starts with the first name and a one
+with the second. Each axis has its own three bits.
+
+Read off the positions numbered from one. Match the rows of each
+run in increasing order to its columns in increasing order, except for
+runs $1,4,5$, whose columns are taken in decreasing order.
+Finally match row single $j$ to column single $\pi(j)$ using the last
+word of the table. The cuts are nondecreasing in $[0,q]$ and $\pi$ permutes $[q]$.
+Hence every position on each axis is used exactly once.
+
+\medskip
+\lb{Coordinates}
+In a block preceded by $b$ run names and $c$ singles, the positions of
+a name in increasing order are
+\begin{equation}\label{eq:start}
+ bp+c+1+\delta+wt,\qquad 0\le t<p.
+\end{equation}
+Here $\delta$ is zero for the first name used and one for the other
+name if present. For a reversed column replace $t$ by $p-1-t$.
+The position of single $j$ is $j+p\sum_{c_i<j}w_i$, with $c_i,w_i$
+the cuts and widths on that axis.
+
+\medskip
+\lb{Example}
+For $m=60$ we have $p=3+3k$. The first row cut is $3$ and the first
+bit is $1$. Run~1 therefore begins in row $5$ and run~2 in row $4$.
+Run~1 has columns $p,p-1,\ldots,1$. Its cells $(5+2t,p-t)$ give labels
+\[
+     n+p-5-3t,\qquad n+p+5+t .
+\]
+At $k=0$ these are $58,55,52$ and $68,69,70$.
+At $k=1$ the first list decreases from $97$ to $82$ by threes and
+the second increases from $107$ to $112$ by ones.
+Within each of the twelve runs, two additions advance one pair.
+The cuts and singles have bounded size. Listing the pairs takes $O(n)$
+arithmetic operations with a constant number of $O(\log n)$-bit words.
+
+\newpage
+\sect{A finite check for every order}\label{sec:check}
+For a cell $(x,y)$ call $n+y-x$ and $n+y+x$ its labels.
+For each run and each sign, split the labels according to their
+residues modulo three. Call each nonempty part a piece. Treat the two
+labels of each single as separate one-term pieces.
+\begin{lemma}\label{lem:gap}
+Fix a line of Table~A. The identities of the pieces and their residues
+are independent of $k$. Each piece consists of every third integer from
+its minimum $L(k)$ to its maximum $U(k)$ inclusive. Both endpoints
+are affine functions of $k$.
+\end{lemma}
+\begin{proof}
+In \eqref{eq:start} the two coordinate steps have magnitudes $1,2$.
+Their sum and difference have magnitudes $1,3$ in some order, so
+neither sign repeats within a run. At indices $0,p-1$ the labels
+are affine in $k$ with slopes divisible by three, since $b,c,\delta,w$
+are fixed and $p,n$ have slopes $3,36$. The step fixes their order. For absolute step three, all terms are
+already in a single residue. For absolute step one, all three residues
+occur since $p\ge3$. Moving either endpoint inward to a specified
+residue takes a fixed adjustment of $0,1$ or $2$. The single positions
+are affine with slopes divisible by three as well.
+\end{proof}
+
+Pool \emph{both} signs in each residue. Sort the pieces by their minima
+at $k=0$. For adjacent pieces $A,B$ in that order put
+$g(k)=L_B(k)-U_A(k)$. If $g(1)\ge g(0)>0$, Lemma~\ref{lem:gap}
+gives $g(k)=g(0)+k(g(1)-g(0))>0$ for every $k\ge0$.
+Since $L\le U$ in every piece, chaining these gaps separates the
+entire list. Hence no two labels coincide.
+
+For example, the piece $52,55,58$ of run~1 at $m=60$ has neighbouring
+single labels $49$ and $61$. At $k=1$ the corresponding single labels
+are $79$ and $100$, on either side of the piece from $82$ to $97$.
+Both gaps stay equal to three. The complete check gives
+\begin{center}
+\small
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+$m$ & Gaps & $\min g(0)$ & $\min(g(1)-g(0))$ & Constant gaps\\
+\midrule
+$60$ to $71$ & $1248$ & $3$ & $0$ & $1101$\\
+$72$ to $83$ & $1248$ & $3$ & $0$ & $1096$\\
+$84$ to $95$ & $1248$ & $3$ & $0$ & $1096$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each run contributes four pieces and each single two, giving
+$48+2q-3$ gaps per line. The increases $g(1)-g(0)$ are $0,3,6,9,12,15$ with respective
+frequencies $3293,398,30,19,2,2$.
+
+\medskip
+\lb{Reproduction of the gap check}
+In this pseudocode a group is one run or one single pair. Give the
+singles fixed names by their row indices among the singles.
+{\footnotesize
+\begin{verbatim}
+for each m in 60,...,95:
+    check 9 ordered cuts in [0,q] and 3 bits per axis
+    check that sorting the last word gives 1,...,q
+    for k in {0,1}:
+        form the groups at n = m + 36k by Section 2
+        for group r, sign s in {-1,1}, residue c in {0,1,2}:
+            take all n+y+s*x in group r congruent to c modulo 3
+            if nonempty store the min and max at key (k,r,s,c)
+    for each c, sort the keys (r,s,c) by their minimum at k = 0
+    for each adjacent A,B within each sorted list:
+        g(k) = min(k,B) - max(k,A)
+        check g(1) >= g(0) > 0
+\end{verbatim}
+}
+
+\lb{Small orders and necessity}
+Table~B gives a word $y$ for each remaining positive case. Sorting
+each word gives $[n]$ and the set of values $y_i\pm i$ has size $2n$.
+For $2,3,6$, enumerate the permutations of $[n]$, keeping those with
+$n$ different values of $y_i+i$ and $n$ different values of $y_i-i$.
+Nothing survives at $2$ or $3$. At $6$ the complete list is
+$246135,362514,415263,531642$, with respective common values
+$3,4,3,4$ in the two lists. This proves Theorem~\ref{thm:main}.
+\hfill$\square$
+
+\newpage
+\sect{Numerical data}
+The alphabet in both tables is
+\begin{center}
+\small\texttt{0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz}
+\end{center}
+with values $0$ to $61$. Each character in a word is one entry.
+Orders $m,n$ are written in decimal.
+
+\begin{center}
+\textsc{Table A.} Cuts, bits and single permutations for the twelve runs.\par
+\smallskip
+{\small\ttfamily\renewcommand{\arraystretch}{.98}\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rll ll l@{}}
+\toprule
+$m$ & \normalfont Row cuts & \normalfont Bits &
+\normalfont Column cuts & \normalfont Bits & $\pi(1)\cdots\pi(q)$\\
+\midrule
+\rowdata{60}{3579BDFIL}{111}{0469CEHLM}{001}{2L19DI7JB6H3MOANC48E5FKG}
+\rowdata{61}{2479BDGJO}{001}{1268CEGJN}{001}{2J1FKI75B6GLN93MPHCAD4E8O}
+\rowdata{62}{258ACEHJO}{011}{1379DFHLN}{001}{2L519IK8JC7NM3DA4OQEBHF6GP}
+\rowdata{63}{248BDFIKP}{111}{027BDEIMP}{001}{Q14HJNP26C97OKFLD5RBE8AI3MG}
+\rowdata{64}{278ADFIMQ}{000}{137AEGJNQ}{010}{SN16APJ84C75MKIRBQDL3E9FOG2H}
+\rowdata{65}{367BCGILQ}{100}{148ADGJOR}{111}{SO15DQL863NIKH2R47TCEJ9FBGAMP}
+\rowdata{66}{358BDGINR}{001}{249BEGKPR}{101}{U326JLTB97O8KI1RNQSFD4EH5GCMAP}
+\rowdata{67}{369CDHKNR}{101}{249DFFLQT}{010}{U326JLRQC75P9MOGS1E8B4FVIKDNAHT}
+\rowdata{68}{36ACFHJOT}{001}{047CGHLPT}{001}{V1P7IKMHB8693OLNTQ5ECF4GAUWSD2RJ}
+\rowdata{69}{378BFHKPU}{000}{138BGHMPT}{010}{X2P1EJMQ7DA8USLNICV6W9F3GKTHB5OR4}
+\rowdata{70}{46BDFHKPV}{101}{049DHJNRV}{011}{W2R19NPVICA86KMOTX7UE3Y4HLSFJGDQ5B}
+\rowdata{71}{37BEFJMQX}{100}{238DHJNSW}{100}{YS38DLVO1CAH79MP2TNXZKGRBJ4I5EWF6UQ}
+\addlinespace[2pt]
+\rowdata{72}{1679ADGIN}{111}{037ACEGKN}{110}{E7LN9G1486HJFBK53IDMOCA2}
+\rowdata{73}{2569BDGJN}{100}{1358BDHMN}{110}{M2NDH1P864JIFOK37LBGC5A9E}
+\rowdata{74}{1569CEGJP}{000}{1379BEIMO}{101}{M15NHJ73864GFOL2QCBPIDA9EK}
+\rowdata{75}{367ABDGJP}{101}{037ADEJLP}{110}{2L1DHJ97N8GKOFB4RCAQP6IE53M}
+\rowdata{76}{358ACGJLR}{100}{137ACFJNQ}{010}{RN2I1LA8M97OKGJ4SB53FHDQE6CP}
+\rowdata{77}{368BCHIMR}{111}{257BDHJOR}{111}{4O3PFI1M6LCTK2JGE7SDN59RAHBQ8}
+\rowdata{78}{369BDHJMS}{110}{148CFGKPT}{000}{3P2E1JLNSQA8KMI6HU59F4GTRDC7OB}
+\rowdata{79}{357CEIKMS}{000}{248CGHKQT}{001}{IUQ2DL914ENARPMHK37GVCJ6T58FSOB}
+\rowdata{80}{45ABEGJOU}{110}{058DFIKPT}{000}{O2P1QLNG39784KMJURTEWFD5BSCH6IAV}
+\rowdata{81}{36BEEIKPU}{111}{058DFHMRU}{111}{6X18KMR3FCAQU9NPILW7V4DG5BJTHE2SO}
+\rowdata{82}{38ACEJMQU}{000}{248DFINSW}{100}{Y3S2HDVMBQ69LNPG1TJX75ER4FCKWIOAU8}
+\rowdata{83}{36AEFKNQX}{001}{259DGKNTW}{000}{3XT2CLQDWAROGB7P1IU4Y8FJZKMVH96NE5S}
+\addlinespace[2pt]
+\rowdata{84}{2668BEFIM}{000}{1269CCHJM}{111}{NJ1ELH6752GIDF4BOC8M93AK}
+\rowdata{85}{2589ADGJN}{011}{1469CDGKN}{011}{2K5LGI38NPH1FJEB9C4OAD6M7}
+\rowdata{86}{137ABEHJO}{001}{137ADEHLO}{011}{Q7HM3N9JLBFI2OKC51D4GPEA68}
+\rowdata{87}{3579BEGJO}{101}{047BEGIMP}{110}{RM1NICF784LJ3H6PDKE9QOG5A2B}
+\rowdata{88}{267BDFILP}{110}{137AEFJMQ}{011}{R27HPD81L4E6IKQB5GAS3NFJCMO9}
+\rowdata{89}{358CDGHLR}{100}{036ADGKMQ}{111}{RM1CK3P92DB7JLGITS8AFQE5HO6N4}
+\rowdata{90}{257BDGKNT}{110}{049ADGKPS}{011}{I197K2SUMOD85LFQBNP3EA4HTC6JGR}
+\rowdata{91}{369CDGJNS}{001}{147BDFLPR}{011}{J2P7IL3R8459KGFHNU6SOVDTEACBQ1M}
+\rowdata{92}{368CEIJNT}{011}{047CEHKQT}{101}{P1Q6RJLAU5VO3KMF2TSEHB48G9DW7INC}
+\rowdata{93}{37ACFHMPT}{101}{037AHIMQT}{110}{VQ164TMD29E83SLNJUW7GBFOXAIH5PRKC}
+\rowdata{94}{28BCFJKQU}{010}{159CGIOSV}{011}{6S8T1UMOI2AQ93NJRHLXDFB4G5EWC7PYVK}
+\rowdata{95}{389CGJNQX}{011}{049CFJNTV}{010}{S1T6BVENA4ZP9Y2KGQLWDR7X3JCHMI8F5OU}
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\medskip
+\lb{A second check}
+For each template form three lists of progressions, for rows,
+columns and both signs together. Compare every pair in each list.
+For extrema $L,U$ and $L',U'$ test whether $L'-U$ or $L-U'$
+starts positive with nonnegative slope. Otherwise require $L(0)$
+and $L'(0)$ to differ modulo $h$, with $h$ dividing both steps
+and the slope of $L-L'$. Take singletons to have step zero. Use
+$h=2$ for coordinates (alternating positions) and $h=3$ for labels
+(the sparse runs). Either test ensures disjointness for all $k$.
+They succeed respectively $182{,}667$ and $1{,}635$ times.
+
+\newpage
+\begin{center}
+\textsc{Table B.} The word lists $a(i)-n$ in increasing order of $i$.\par
+\smallskip
+{\small\ttfamily\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rlr@{}}
+\toprule
+\smallrow{$n$}{$y_1\cdots y_n$}{$n$}{$y_1\cdots y_n$}
+\midrule
+\smallrow{1}{1}{59}{9TZ8lxpPd3m7SKwU5Li4uND2rVjvoWctX6kqIBMYRCHgsAhGQ1ebEfFaJnO}
+\smallrow{4}{3142}{58}{Nt8LjDmT6usvQgREoHPBr1fS93aKUkpM52nOCWdIAi4VeGXwqhlbJ7ZFcY}
+\smallrow{5}{35241}{57}{3UGkhqsJLo68gpaFR4HrlDT1EVZP5dWmu7ANeIv92nBYQOfXbMiCjKtcS}
+\smallrow{7}{6135724}{56}{Qhj2GMOfmKsBLodu14SXlFt5PIg7NWZ6rknbi8CUHEeRYpTDaAV3c9Jq}
+\smallrow{8}{73168524}{55}{amE5Onj2CfB3Q9lqNArY4gPp1iKGDTcSUkhL8sbRF7MHoZ6IdWtXVeJ}
+\smallrow{9}{681742953}{54}{kCP5jQMnpEgO4UAI6VGdseTo2b3F9cqZWHD1L8RXKShYBr7ifmaJlN}
+\smallrow{10}{9283175A64}{53}{oOf6qDIibM5rUScY4JCeRBlpF8271hVaLnWZgNKQX3kEAH9djmPTG}
+\addlinespace[2pt]
+\smallrow{11}{62B7138A495}{52}{iDUgPChHnOo1Z29SqAjbV7IlM64W8LYpXaJN5kEcFKdBR3eTmQfG}
+\smallrow{12}{62CA359B4718}{51}{mX8On4WgkG1SUDN7aeb9phlcKAF53jZJYQBLdV2Ci6oHfPRTEIM}
+\smallrow{13}{6C38D741B95A2}{50}{2fATV8PnceB5WQhM3gZ1m9LlaN7bHCkG4iIUjYSJEXDK6odFRO}
+\smallrow{14}{4E5A6D31972B8C}{49}{GcSlN39MK2CidZmJa48EPWhVnLAXgITeB7Y6R1QkfHOD5bFUj}
+\smallrow{15}{8E1A62C74DB9F35}{48}{aG3KPHcYlF1MUkhb2Q8RCi6SeE9LAOXZg7mWBdNJ5TIDVf4j}
+\smallrow{16}{E5D248C9317GA6FB}{47}{El6XHk3aFOW5ICgG2fdjKcDQh7BJbYPT914Vi8eMULZASNR}
+\smallrow{17}{CG2479DH1E5A8FB36}{46}{2K96Q1VLYOkWdiDhaEN3CcSHMbgjBGJ5fX4U8RTeF7ZAPI}
+\addlinespace[2pt]
+\smallrow{18}{F6E271H59BG3C8I4DA}{45}{5IBX8FeYdfSVN1D7g6QKhO4aAiHTPM39UGE2WbJjRZCcL}
+\smallrow{19}{4HD8C3FJBG2617AEI59}{44}{6OE4iAVZbUKPJGcDR72YCegB9TLhfF5IQMXSa38H1WNd}
+\smallrow{20}{3BIE2K1J79H5GAF68D4C}{43}{G1WTaCXU2697bMRheVSAgOE4dD5cNI3LYB8JfZFPKQH}
+\smallrow{21}{H86BI2LCK71AE5F9J3D4G}{42}{b4NVYSI693dBTHU82CEfcJZXFR5WPeaKGgL17AQOMD}
+\smallrow{22}{C6IK713ME9BFJ42D8AHL5G}{41}{f1M8DXGENdbe47SLIcYA3TBZJORHV6295CUWKPaFQ}
+\smallrow{23}{7LDGJ5M14BEAI3F29KN86CH}{40}{K5Wc4MFV1b9D2QTGLaEX3dY7UJO8NIRBZe6ACSHP}
+\smallrow{24}{IAL1GJ2O5D4MHC7F39K8NB6E}{39}{82WYLRDAb9SFNB7dPJXV3ZcaG64Q5IEHKTOMUC1}
+\addlinespace[2pt]
+\smallrow{25}{M5G2DAL1OFBNP394JEI68CK7H}{38}{KM7XBcT5I2SZF1QJVaCP94NA8YGRObW6HUEL3D}
+\smallrow{26}{7MCP5JAK2Q8B14HLI9EODG36NF}{37}{XO7ZBR81YAGTFL3D6bI4WKVa5CUMJQEHP29NS}
+\smallrow{27}{CLJP51BGQ4NI26OF8EMH7KA3DR9}{36}{DN2ZCWPJ4AUIBa17RFYG8QVX39SLHMK5EOT6}
+\smallrow{28}{L3KA8RMI2H74PEJFQ6DSGOC15N9B}{35}{F2TBNZHEM1C7LYW5JR6DXIQ3UKAPS84OV9G}
+\smallrow{29}{4D1ITOGKBR293LEQA7PS5NFJ86CMH}{34}{3PT2JFMBQ1N8CEVYO4WSAHDL5I6XU7GKR9}
+\smallrow{30}{L6TFJME138SPAGUQNDO5KB4R9C2I7H}{33}{R57DBQ6GV8WOESU3HTCF2JP1L4AXK9NIM}
+\smallrow{31}{9DPM48KS3VEHU51N6JBIRCA7TQFLO2G}{32}{U3AGMF9RO1HQDWP864I5TJBKSLV2NCE7}
+\bottomrule
+\end{tabular}}
+\end{center}
+\smallskip
+\noindent Orders increase on the left and decrease on the right.
+To check a line, tick off the entries in $[n]$, then mark the integers
+$n+y_i-i$ and $n+y_i+i$ on one list $[3n]$, rejecting any second
+mark. All 56 words pass.
+
+\section*{Acknowledgements and Use of Automated Tools}
+The author takes full responsibility for the mathematical content.
+Automated tools, including language models, were used to assist with
+construction search, literature checks, drafting and formalization.
+The unmodified Lean~4.33.1 kernel independently checked the classification
+using only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\begin{thebibliography}{9}
+\bibitem{DK}
+T.~Dai and T.~Kelly,
+\href{https://doi.org/10.1017/fms.2025.10097}{On the existence of reflecting $n$-queens configurations},
+\emph{Forum Math. Sigma} \textbf{13} (2025), e169, 1--9.
+\bibitem{Huff}
+G.~B. Huff,
+\href{https://matwbn.icm.edu.pl/ksiazki/aa/aa23/aa2322.pdf}{On pairings of the first $2n$ natural numbers},
+\emph{Acta Arith.} \textbf{23} (1973), 117--126.
+\bibitem{Klarner}
+D.~A. Klarner,
+\href{https://www.jstor.org/stable/2315273}{The problem of reflecting queens},
+\emph{Amer. Math. Monthly} \textbf{74} (1967), 953--955.
+\bibitem{Sebastian}
+J.~D. Sebastian, Some computer solutions to the reflecting queens problem,
+\emph{Amer. Math. Monthly} \textbf{76} (1969), 399--400.
+\bibitem{Shen}
+M.~K. Shen and T.~P. Shen, Problem 39,
+\emph{Bull. Amer. Math. Soc.} \textbf{68} (1962), 557.
+\bibitem{Slater}
+M.~Slater, \href{https://doi.org/10.1090/S0002-9904-1963-10907-6}{Research problem 1},
+\emph{Bull. Amer. Math. Soc.} \textbf{69} (1963), 333.
+\end{thebibliography}
+\end{document}
