@@ -1,6 +1,6 @@
 # Slater's Conjecture on Pairings and Reflecting Queens
 
-**Alexander J. D. Russell** · [ORCID 0009-0005-1759-4460](https://orcid.org/0009-0005-1759-4460) · Version 1.0.0
+**Alexander J. D. Russell** · [ORCID 0009-0005-1759-4460](https://orcid.org/0009-0005-1759-4460) · Version 1.0.0 · Zenodo DOI: [10.5281/zenodo.25677888](https://doi.org/10.5281/zenodo.25677888)
 
 [Read the paper (PDF)](paper/slater.pdf) · [LaTeX source](paper/slater.tex) · [Lean 4.33.1 formalization](lean/) · [Citation metadata](ZENODO_METADATA.json)
 
