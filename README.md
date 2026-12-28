@@ -1,5 +1,7 @@
 # Slater's conjecture on pairings and reflecting queens
 
+Alexander J. D. Russell · [ORCID](https://orcid.org/0009-0005-1759-4460)
+
 For which positive integers $n$ can we pair $1,\ldots,n$ bijectively with $n+1,\ldots,2n$ so that all $2n$ sums and positive differences are distinct? The exact exceptions are **2, 3 and 6**.
 
 The theorem [`Slater.slater_conjecture`](Challenge.lean) gives the pairing formulation in [Section 1 of the paper](https://doi.org/10.5281/zenodo.25677888). The function $a$ is constrained only on the first block. Its range there makes every difference $a(i)-i$ positive. As well as ruling out duplicate sums and duplicate differences, the statement rules out $a(i)+i=a(j)-j$ for every ordered pair of indices.
