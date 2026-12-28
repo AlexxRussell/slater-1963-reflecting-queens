@@ -1,3 +1,7 @@
+module
+
+@[expose] public section
+
 /-!
 # Separation of finite arithmetic progressions
 
@@ -81,7 +85,7 @@ theorem affine (d : Line) {f t k j : Nat} (hj : j ≤ f-1 + t*k) :
     d.val f t k j + d.down*j = d.start f + d.rate t*k + d.up*j := by
   cases h : d.backward
   · simp [val, index, down, up, start, rate, h]
-  · simp only [val, index, down, up, start, rate, h, if_true, Nat.zero_mul,
+  · simp only [val, index, down, up, start, rate, h, ite_true, Nat.zero_mul,
       Nat.add_zero, Nat.add_assoc, ← Nat.mul_add, Nat.sub_add_cancel hj]
     rw [Nat.mul_add, Nat.add_mul, Nat.mul_assoc]
     omega

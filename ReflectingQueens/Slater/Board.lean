@@ -1,3 +1,7 @@
+module
+
+@[expose] public section
+
 /-!
 # Slater's pairing problem
 
@@ -86,7 +90,7 @@ theorem Placement.solution {n : Nat} {ps : List Cell} (h : Placement n ps) : Sol
       Classical.choose (rows i z.1 z.2) else 0
   have mem (i : Nat) (lo : 1 ≤ i) (hi : i ≤ n) : (i, col i) ∈ ps := by
     dsimp only [col]
-    rw [dif_pos (show 1 ≤ i ∧ i ≤ n from ⟨lo, hi⟩)]
+    rw [dite_eq_left (show 1 ≤ i ∧ i ≤ n from ⟨lo, hi⟩)]
     exact Classical.choose_spec (rows i lo hi)
   refine ⟨fun i => n + col i, ?_, ?_, ?_, ?_⟩
   · intro i lo hi

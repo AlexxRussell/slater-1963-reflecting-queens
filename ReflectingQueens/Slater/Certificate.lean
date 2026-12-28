@@ -1,4 +1,8 @@
-import Slater.Run
+module
+
+public import ReflectingQueens.Slater.Run
+
+@[expose] public section
 
 /-!
 # From finite Boolean checks to an unbounded set of positive orders

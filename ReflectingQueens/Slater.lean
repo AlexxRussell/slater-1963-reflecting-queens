@@ -1,11 +1,15 @@
-import Slater.Exclusions
-import Slater.Witnesses
-import Slater.Families60
-import Slater.Families66
-import Slater.Families72
-import Slater.Families78
-import Slater.Families84
-import Slater.Families90
+module
+
+public import ReflectingQueens.Slater.Exclusions
+public import ReflectingQueens.Slater.Witnesses
+public import ReflectingQueens.Slater.Families60
+public import ReflectingQueens.Slater.Families66
+public import ReflectingQueens.Slater.Families72
+public import ReflectingQueens.Slater.Families78
+public import ReflectingQueens.Slater.Families84
+public import ReflectingQueens.Slater.Families90
+
+@[expose] public section
 
 /-!
 # Slater's conjecture
@@ -181,7 +185,7 @@ theorem classification (n : Nat) (hn : 1 ≤ n) :
     exact large (by omega)
 
 /-- The two signed labels of every pair are distinct across the whole matching. -/
-theorem slater_conjecture :
+theorem Proof.slater_conjecture :
     ∀ n : Nat, 1 ≤ n →
       ((∃ a : Nat → Nat,
         (∀ i, 1 ≤ i → i ≤ n → n + 1 ≤ a i ∧ a i ≤ 2*n) ∧

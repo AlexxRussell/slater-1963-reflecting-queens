@@ -1,4 +1,8 @@
-import Slater.Board
+module
+
+public import ReflectingQueens.Slater.Board
+
+@[expose] public section
 
 /-!
 # Impossibility at 2, 3 and 6

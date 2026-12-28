@@ -1,5 +1,9 @@
-import Slater.Board
-import Slater.Line
+module
+
+public import ReflectingQueens.Slater.Board
+public import ReflectingQueens.Slater.Line
+
+@[expose] public section
 
 /-!
 # Certified runs

@@ -1,0 +1,12 @@
+name = "ReflectingQueensProject"
+version = "1.0.0"
+defaultTargets = ["ReflectingQueens", "Challenge", "Solution"]
+
+[[lean_lib]]
+name = "ReflectingQueens"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

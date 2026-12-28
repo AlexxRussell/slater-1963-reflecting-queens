@@ -1,4 +1,8 @@
-import Slater.Certificate
+module
+
+public import ReflectingQueens.Slater.Certificate
+
+@[expose] public section
 
 namespace Slater
 

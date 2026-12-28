@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+
+project:
+  name: Slater's conjecture on pairings and reflecting queens
+  description: >-
+    For every positive integer n, a bijection pairing 1 through n with n + 1 through 2n exists
+    with all n sums and all n positive differences mutually distinct if and only if n is different
+    from 2, 3 and 6. The proof uses finite witnesses and exclusions below 60, then certificates
+    for 36 arithmetic progressions of orders.
+  authors:
+    - Alexander J. D. Russell
+  responsible_maintainers:
+    - Alexander J. D. Russell
+  license: MIT
+
+classification:
+  arxiv:
+    - math.CO
+  msc2020:
+    - 05A05
+    - 05B30
+    - 11B25
+
+sources:
+  - title: Slater's conjecture on pairings and reflecting queens
+    authors:
+      - Alexander J. D. Russell
+    id: https://doi.org/10.5281/zenodo.25677888
+    location: Version 1.0.0, Section 1, The two halves, main theorem
+    type: paper
+    relationship: formalizes
+    author_endorsement: participated
+  - title: Research problem 1
+    authors:
+      - M. Slater
+    id: https://doi.org/10.1090/S0002-9904-1963-10907-6
+    location: Bulletin of the American Mathematical Society 69 (1963), page 333
+    type: paper
+    relationship: background
+  - title: On the existence of reflecting n-queens configurations
+    authors:
+      - T. Dai
+      - T. Kelly
+    id: https://doi.org/10.1017/fms.2025.10097
+    location: Forum of Mathematics, Sigma 13 (2025), e169, Section 1.1
+    type: paper
+    relationship: background
+    note: Modern statement of the pairing problem.
+  - title: The problem of reflecting queens
+    authors:
+      - D. A. Klarner
+    id: https://www.jstor.org/stable/2315273
+    location: American Mathematical Monthly 74 (1967), pages 953 to 955
+    type: paper
+    relationship: background
+
+related_formalizations:
+  - id: https://github.com/AlexxRussell/slater-1963-reflecting-queens/tree/8b9c9ab50edbc245ed86f7c136d85096a865a480/lean/src
+    relationship: builds-on
+    note: The 13 proof modules from the Lean 4.33.1 release are ported to Lean 4.37.1. The
+      finite witnesses and all 36 infinite families are retained.
+
+status:
+  scope: >-
+    The full classification of positive orders in the two-block pairing formulation.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: Slater.slater_conjecture
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - OpenAI GPT-6.3-Astra
+      tool_setup: Proof search and checks of the original mathematical argument.
+    - method: agent
+      models:
+        - Anthropic Fable
+      tool_setup: Automated review of the earlier mathematical argument.
+    - method: agent
+      models:
+        - OpenAI GPT-6
+      tool_setup: Lean 4.37.1 migration, comparison with the published statements and build
+        checks.
+  notes: >-
+    Alexander J. D. Russell directed the investigation and takes responsibility for the statements
+    and proofs. Automated tools assisted with proof search, drafting, review and Lean formalization.
+
+fidelity:
+  divergences: >-
+    The function is total on natural numbers. Only values on the first block enter the statement.
+    Positivity of the differences follows from the second-block range. The geometric interpretation
+    and the running time of the construction are outside the selected theorem.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    The original argument underwent automated review. The port was checked against the earlier
+    Lean statements. Kernel checks apply to the formal declarations. No independent human
+    peer review or priority determination is claimed.
+
+alignment:
+  namespace: Slater
+  statements:
+    - source: Section 1, The two halves, main theorem
+      lean: Slater.slater_conjecture
+      module: Solution
+      status: proved
+      note: The first three clauses give a bijection and distinct labels within each sign.
+        The last clause separates every sum from every difference.
